@@ -17,6 +17,9 @@
 - react-native >=0.77
 - Android: minSdkVersion >= 24
 - Android: Gradle Plugin >= 8.0.2
+- iOS: the iOS SDK is installed through Swift Package Manager; `pod install` sets it up
+
+> **iOS apps that already use the `SwiftProtobuf` pod:** the iOS SDK brings its own SwiftProtobuf through Swift Package Manager. If another library in your app installs `SwiftProtobuf` as a CocoaPods pod, the iOS build fails with `Redefinition of module 'SwiftProtobuf'`. Update that library to a version that gets SwiftProtobuf through Swift Package Manager; until then, keep your current version of `@trackingplan/react-native`.
 
 ## Installation
 
@@ -129,7 +132,7 @@ eas build --platform ios
 The Expo plugin automatically handles:
 
 - Android Gradle dependencies and configuration
-- iOS CocoaPods dependency
+- iOS SDK dependency, installed through Swift Package Manager
 - Native initialization code with your Trackingplan ID
 - Custom tags configuration (if provided)
 
@@ -222,7 +225,7 @@ npx react-native run-android
 
 # For iOS
 cd ios/
-pod install --repo-update
+pod install
 cd ..
 npx react-native run-ios
 ```
@@ -267,15 +270,17 @@ yarn add @trackingplan/react-native@latest
 
 **Expo projects** will pick up the new native versions automatically on the next build.
 
-**React Native CLI projects** need to update iOS pods after upgrading:
+**React Native CLI projects** need to reinstall iOS pods after upgrading:
 
 ```sh
 cd ios/
-pod update Trackingplan --repo-update
+pod install
 cd ..
 ```
 
-> **Note:** `pod install` alone won't update the native SDK because `Podfile.lock` pins the previous version. Use `pod update Trackingplan` to resolve the new version.
+Xcode then downloads the iOS SDK version that matches the new package through Swift Package Manager on the next build.
+
+> **Upgrading from a version that installed the iOS SDK as a CocoaPods pod:** the iOS SDK now comes through Swift Package Manager. After `pod install`, the `Trackingplan` pod disappears from `Podfile.lock`; no other change is needed, unless another library in your app installs the `SwiftProtobuf` pod (see [Requirements](#requirements)).
 
 Android dependencies are updated automatically via Gradle on the next build.
 

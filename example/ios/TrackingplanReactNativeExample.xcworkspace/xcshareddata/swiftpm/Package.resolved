@@ -1,0 +1,24 @@
+{
+  "originHash" : "2e709d42cbef8eab9e6f58005e3a43114b8b2e7393f3675e201e79aa181267b5",
+  "pins" : [
+    {
+      "identity" : "swift-protobuf",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-protobuf.git",
+      "state" : {
+        "revision" : "0c8bd809d31c7322762454fbc2395ce25d1e661f",
+        "version" : "1.43.0"
+      }
+    },
+    {
+      "identity" : "trackingplan-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/trackingplan/trackingplan-ios.git",
+      "state" : {
+        "revision" : "49c6c1c1acec49924ebb32ffcf81cbbeb7fe9a3f",
+        "version" : "2.2.1"
+      }
+    }
+  ],
+  "version" : 3
+}
